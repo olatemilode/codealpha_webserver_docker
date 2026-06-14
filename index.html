@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journey Into DevOps | Olatemilode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --border: #1e1e1e;
+            --accent: #c9a84c;
+            --text: #e8e3d9;
+            --muted: #6b6560;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+        .topbar { border-bottom: 1px solid var(--border); padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+        .topbar .mag { color: var(--accent); font-weight: 600; letter-spacing: 3px; font-size: 0.75rem; }
+        .hero { max-width: 860px; margin: 0 auto; padding: 80px 40px 60px; border-bottom: 1px solid var(--border); }
+        .category { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; margin-bottom: 28px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; line-height: 1.05; letter-spacing: -1px; margin-bottom: 24px; }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero .subtitle { font-size: 1.1rem; color: var(--muted); font-weight: 300; max-width: 600px; line-height: 1.7; margin-bottom: 36px; }
+        .byline { display: flex; align-items: center; gap: 16px; padding-top: 28px; border-top: 1px solid var(--border); }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #8b6914); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #0a0a0a; flex-shrink: 0; }
+        .byline-info .name { font-size: 0.9rem; font-weight: 500; }
+        .byline-info .meta { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+        .article { max-width: 680px; margin: 0 auto; padding: 60px 40px; }
+        .article p { font-size: 1.05rem; font-weight: 300; color: #c8c3b9; margin-bottom: 28px; line-height: 1.9; }
+        .article h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; margin: 52px 0 20px; color: var(--text); line-height: 1.2; }
+        .article h2 em { color: var(--accent); font-style: italic; }
+        .pull-quote { border-left: 3px solid var(--accent); margin: 48px 0; padding: 24px 32px; background: var(--surface); }
+        .pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--text); line-height: 1.5; margin: 0; }
+        .pull-quote cite { display: block; margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+        .highlight-box { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); padding: 28px 32px; margin: 40px 0; }
+        .highlight-box .box-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+        .highlight-box ul { list-style: none; padding: 0; }
+        .highlight-box ul li { font-size: 0.92rem; color: #c8c3b9; padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+        .highlight-box ul li:last-child { border-bottom: none; }
+        .highlight-box ul li::before { content: '→'; color: var(--accent); font-family: 'DM Mono', monospace; }
+        .section-break { display: flex; align-items: center; gap: 16px; margin: 52px 0; }
+        .section-break hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+        .section-break span { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+        .closing { background: var(--surface); border: 1px solid var(--border); padding: 40px; margin: 52px 0 0; text-align: center; }
+        .closing h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 12px; }
+        .closing p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0; }
+        .closing a { color: var(--accent); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.8rem; letter-spacing: 1px; }
+        footer { border-top: 1px solid var(--border); padding: 32px 40px; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; }
+        footer span { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <span>June 2026</span>
+    <span class="mag">TECH JOURNAL</span>
+    <span>DevOps · Cloud · Career</span>
+</div>
+
+<div class="hero">
+    <span class="category">Personal Essay</span>
+    <h1>How I Walked Into<br><em>DevOps</em> Not Knowing<br>What Was Coming</h1>
+    <p class="subtitle">Nobody warned me it would break me down and rebuild me at the same time. Here's everything they don't tell you about becoming a DevOps engineer as a Nigerian girl.</p>
+    <div class="byline">
+        <div class="avatar">O</div>
+        <div class="byline-info">
+            <div class="name">Olamide Folorunso</div>
+            <div class="meta">DevOps Engineer </div>
+        </div>
+    </div>
+</div>
+
+<div class="article">
+
+    <p>I did not plan to be a DevOps engineer. If you had asked me in my final year at Crawford University what I wanted to do after graduation, I probably would have said something safe. Something familiar. But life has a way of interrupting your comfortable answers.</p>
+
+    <p>DevOps found me at a point where I was asking real questions about what kind of engineer I wanted to be and more honestly, what kind of career I could actually build in a country where tech opportunities are real but never guaranteed.</p>
+
+    <div class="section-break"><hr><span>The beginning</span><hr></div>
+
+    <h2>The First Time I Touched a <em>Terminal</em></h2>
+
+    <p>I remember opening WSL for the first time and staring at a blank cursor. No instructions. No colour. Just a blinking line waiting for me to say something. I typed <code style="background:#1a1a1a; padding:2px 8px; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.85rem; color:#c9a84c;">ls</code> and felt unreasonably proud when a list of folders appeared.</p>
+
+    <p>That was the moment, honestly. Not the deployments or the pipelines or the Terraform plans. It was that tiny moment of the machine responding to me, of feeling like I had said something it understood.</p>
+
+    <div class="pull-quote">
+        <p>"The terminal does not care who you are, where you are from, or whether you feel ready. It only asks — what do you want to do?"</p>
+        <cite>— Olamide Folorunso</cite>
+    </div>
+
+    <h2>What Nobody Tells You About <em>Learning This Stuff</em></h2>
+
+    <p>They tell you to "just start." They tell you it gets easier. What they do not tell you is that some nights you will spend three hours debugging an error that turns out to be a single missing space in a YAML file. They do not tell you that imposter syndrome does not go away. It just gets quieter as you build more things.</p>
+
+    <p>I broke things. A lot. I deleted an S3 bucket I needed.  I ran <code style="background:#1a1a1a; padding:2px 8px; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.85rem; color:#c9a84c;">terraform destroy</code> at the wrong time. Every single mistake taught me something that no YouTube tutorial could.</p>
+
+    <div class="highlight-box">
+        <div class="box-label">What I actually learned</div>
+        <ul>
+            <li>AWS — EC2, S3, VPC, IAM, Security Groups</li>
+            <li>Terraform — Infrastructure as Code, remote state</li>
+            <li>Docker — containerization, docker-compose, health monitoring</li>
+            <li>GitHub Actions — CI/CD pipelines, automated deployments</li>
+            <li>Prometheus & Grafana — monitoring and observability</li>
+            <li>Linux/WSL — because the terminal is home now</li>
+        </ul>
+    </div>
+
+    <div class="section-break"><hr><span>The honest part</span><hr></div>
+
+    <h2>Being a <em>Nigerian Girl</em> in This Space</h2>
+
+    <p>There is a particular kind of pressure that comes with being a young Nigerian woman trying to break into tech. The job market is competitive. Remote roles are hard to land without experience. And experience is hard to get without a role. The loop is exhausting and real.</p>
+
+    <p>But here is what I also know, the communities exist. She Code Africa changed something in me. Sitting in rooms — even virtual ones — full of women who were figuring it out too, asking the same questions, sharing the same wins. That matters more than people say it does.</p>
+
+    <p>I am not waiting to be discovered. I am building in public, documenting everything, and making it impossible to be overlooked. This page is part of that. This project is part of that.</p>
+
+    <div class="pull-quote">
+        <p>"I am not waiting to be discovered. I am building in public and making it impossible to be overlooked."</p>
+        <cite>— Olamide Folorunso</cite>
+    </div>
+
+    <div class="section-break"><hr><span>The turning point</span><hr></div>
+
+    <h2>What <em>She Code Africa</em> Did to Me</h2>
+
+    <p> She Code Africa did not just give me skills. It gave me a different relationship with myself in tech.</p>
+
+    <p>When I joined the SCA Academy DevOps Engineering Programme, Cohort 3, I had the drive. But there is a difference between learning alone and learning inside a structure that was built specifically for women like you. The curriculum was real. The mentors were real. The late nights debugging with other women going through the same thing, that was real.</p>
+
+    <div class="highlight-box">
+        <div class="box-label">She Code Africa · SCA Academy · Cohort 3</div>
+        <ul>
+            <li>DevOps Engineering Programme</li>
+            <li>Hands-on projects across AWS, Terraform, Docker, CI/CD</li>
+            <li>A community of women engineers who actually show up for each other</li>
+            <li>The place that turned my learning into a career direction</li>
+        </ul>
+    </div>
+
+    <p>What shifted was not just technical confidence, it was the way I started seeing myself. Not as someone trying to get into the industry. As someone already in it. There is a version of me before SCA and a version after, and the difference is not subtle.</p>
+
+    <div class="pull-quote">
+        <p>"There is a version of me before She Code Africa and a version after. The difference is not subtle."</p>
+        <cite>— Olamide Folorunso</cite>
+    </div>
+
+    <div class="section-break"><hr><span>Right now</span><hr></div>
+
+    <h2>Where I Am <em>Today</em></h2>
+
+    <p>Today I containerized a web server with Docker, wrote a Dockerfile from scratch, orchestrated it with Docker Compose, and deployed it on Linux. Six months ago that sentence would have meant nothing to me.</p>
+
+    <p>The journey is not finished. It is barely started. But I am here, I am building, and I am not stopping.</p>
+
+    <div class="closing">
+        <h3>Built & Deployed with Docker</h3>
+        <p style="margin-bottom:16px;">CodeAlpha DevOps Internship · Task 4 · June 2026</p>
+        <a href="https://github.com/olatemilode/CodeAlpha_WebServer_Docker">→ View Source on GitHub</a>
+    </div>
+
+</div>
+
+<footer>
+    <span>Olamide Folorunso</span> · DevOps Engineer · Lagos, Nigeria · 2026
+</footer>
+
+</body>
+</html>
